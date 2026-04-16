@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mystyczna Wróżka</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    background: linear-gradient(to bottom, #1a002f, #3b0a63);
+}
+
+/* HERO IMAGE */
+.hero {
+    position:relative;
+    height:90vh;
+    background: url('https://images.unsplash.com/photo-1607746882042-944635dfe10e') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* OVERLAY VIOLET */
+.hero::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: rgba(40,0,80,0.6);
+}
+
+/* TEXTE HERO */
+.hero-content {
+    position:relative;
+    z-index:2;
+    max-width:90%;
+}
+
+.hero h1 {
+    font-family:'Cinzel', serif;
+    font-size:28px;
+    color:#f2d8ff;
+    margin-bottom:15px;
+}
+
+.hero p {
+    font-size:15px;
+    opacity:0.9;
+}
+
+/* SECTION */
+.section {
+    padding:25px;
+    text-align:center;
+}
+
+/* LISTE */
+.list {
+    margin-top:15px;
+    line-height:2;
+}
+
+/* BOUTON */
+.button {
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 25px;
+    border-radius:30px;
+    background: linear-gradient(135deg,#9b6fcf,#d3a9ff);
+    color:#2b0c44;
+    font-weight:bold;
+}
+
+/* FORMULAIRE */
+.form {
+    background: rgba(255,255,255,0.05);
+    margin:20px;
+    padding:20px;
+    border-radius:20px;
+}
+
+input, textarea {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    padding:15px;
+    border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- IMAGE PRINCIPALE -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>POTRZEBUJESZ ODPOWIEDZI NA TEMAT SWOJEJ PRZYSZŁOŚCI?</h1>
+        <p>Miłość 💜 • Praca • Finanse</p>
+        <a href="#form" class="button">Zarezerwuj konsultację</a>
+    </div>
+</div>
+
+<!-- TEXTE -->
+<div class="section">
+    <h2>Odczyty tarota</h2>
+    <p>Oferuję prywatne i poufne konsultacje, które pomogą Ci uzyskać jasność i spokój.</p>
+
+    <div class="list">
+        ✨ Spersonalizowana konsultacja<br>
+        🔮 Dokładne odpowiedzi<br>
+        💫 Duchowe wsparcie
+    </div>
+</div>
+
+<!-- FORMULAIRE -->
+<div class="form" id="form">
+<h3>Umów konsultację</h3>
+
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="imie" placeholder="Imię" required>
+<input type="text" id="nazwisko" placeholder="Nazwisko" required>
+<input type="date" id="data" required>
+<textarea id="pytanie" placeholder="Twoje pytanie..." required></textarea>
+
+<button class="button" type="submit">Wyślij</button>
+</form>
+
+<p style="text-align:center; color:gold;">180 zł</p>
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/48662700847"></a>
+
+<script>
+function sendWhatsApp(){
+var text =
+"Konsultacja:\n" +
+"Imię: " + document.getElementById('imie').value + "\n" +
+"Nazwisko: " + document.getElementById('nazwisko').value + "\n" +
+"Data: " + document.getElementById('data').value + "\n" +
+"Pytanie: " + document.getElementById('pytanie').value;
+
+var url = "https://wa.me/48662700847?text=" + encodeURIComponent(text);
+window.open(url);
+}
+</script>
+
+</body>
+</html>
